@@ -1,10 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 
 function DigitacaoUsuario(){
 
     const [mensagem, setMensagem] = useState("");
     const [estaDigitando, setEstaDigitando] = useState(false);
+
+    const element = useRef(null)
+
+    useEffect(() => {
+        element?.current.focus()
+    }, [element])
 
     useEffect(() => {
         if(mensagem === "") {
@@ -19,7 +25,7 @@ function DigitacaoUsuario(){
         }, 5000)
 
         return () => clearTimeout(timeOut);
-        
+
     }, [mensagem])
 
     return (
@@ -29,7 +35,9 @@ function DigitacaoUsuario(){
                     Você está digitando...
                 </div>
             }
-            <input type="text" 
+            <input 
+                ref={element}
+                type="text" 
                 value={mensagem}
                 onChange={(event) => {setMensagem(event.target.value)}}
             />
