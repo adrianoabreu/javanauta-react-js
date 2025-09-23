@@ -10,13 +10,15 @@ function App() {
       id: 1,
       nome: "Tênis",
       imagem: tenis,
-      preco: 299.90
+      preco: 299.90,
+      disponivel: true
     },
     {
       id: 2,
       nome: "Meia",
       imagem: meia,
-      preco: 29.90
+      preco: 29.90,
+      disponivel: false
     }
   ]
 
@@ -24,8 +26,22 @@ function App() {
     <div className="App">
       <header className="App-header">
         {
-          produtos.map((produto) => (
-            <CardProduto key={produto.id} produto={produto}/>
+          /*          produtos.map((produto) => {
+                      if (produto.disponivel) {
+                        return (
+                          <CardProduto key={produto.id} produto={produto} />
+                        )
+                      }
+                    })*/
+          /*          produtos.map((produto) => (
+                      produto.disponivel ? (
+                        <CardProduto key={produto.id} produto={produto} />
+                      ) : (<></>)
+                    )) */
+          produtos && produtos.map((produto) => (
+            produto.disponivel && (
+              <CardProduto key={produto.id} produto={produto} />
+            )
           ))
         }
       </header>
