@@ -4,6 +4,7 @@ import tenis from '../src/assets/tenis.webp';
 import './App.css';
 import CardProduto from './CardProduto';
 import Contador from './Contador';
+import DigitacaoUsuario from './DigitacaoUsuario';
 
 function App() {
 
@@ -33,8 +34,11 @@ function App() {
   return (
     <div className="App">
       <header className={`App-header ${tema}`}>
+        <DigitacaoUsuario/>
         {/* <Contador/> */}
-        <button onClick={alterarTema}>Alterar</button>
+        {
+        //<button onClick={alterarTema}>Alterar</button>
+        }
         {
           /*          produtos.map((produto) => {
                       if (produto.disponivel) {
@@ -48,12 +52,13 @@ function App() {
                         <CardProduto key={produto.id} produto={produto} />
                       ) : (<></>)
                     )) */
-          produtos && produtos.map((produto) => (
+
+/*           produtos && produtos.map((produto) => (
             produto.disponivel && (
               <CardProduto key={produto.id} produto={produto} />
             )
-          ))
-        }
+          ))*/
+        } 
       </header>
     </div>
   );
