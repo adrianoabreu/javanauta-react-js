@@ -1,11 +1,19 @@
+import { useState } from 'react';
 import meia from '../src/assets/meia.jpg';
 import tenis from '../src/assets/tenis.webp';
 import './App.css';
 import CardProduto from './CardProduto';
+import Contador from './Contador';
 
 function App() {
 
-  const produtos = [
+  const [tema, setTema] = useState('light')
+
+  const alterarTema = () => {
+    setTema(() => tema === 'dark' ? 'light' : 'dark')
+  }
+
+  let produtos = [
     {
       id: 1,
       nome: "Tênis",
@@ -24,7 +32,9 @@ function App() {
 
   return (
     <div className="App">
-      <header className="App-header">
+      <header className={`App-header ${tema}`}>
+        {/* <Contador/> */}
+        <button onClick={alterarTema}>Alterar</button>
         {
           /*          produtos.map((produto) => {
                       if (produto.disponivel) {
