@@ -1,14 +1,15 @@
 import logo from './logo.svg';
 import './App.css';
+import CardSaudacao from './CardSaudacao';
 
 function App() {
+
+  const saudacao = "Olá"
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Hello World
-        </p>
+        <CardSaudacao text={saudacao} logo={logo}/>
         <a
           className="App-link"
           href="https://reactjs.org"
