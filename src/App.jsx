@@ -1,23 +1,33 @@
-import logo from './logo.svg';
+import meia from '../src/assets/meia.jpg';
+import tenis from '../src/assets/tenis.webp';
 import './App.css';
-import CardSaudacao from './CardSaudacao';
+import CardProduto from './CardProduto';
 
 function App() {
 
-  const saudacao = "Olá"
+  const produtos = [
+    {
+      id: 1,
+      nome: "Tênis",
+      imagem: tenis,
+      preco: 299.90
+    },
+    {
+      id: 2,
+      nome: "Meia",
+      imagem: meia,
+      preco: 29.90
+    }
+  ]
 
   return (
     <div className="App">
       <header className="App-header">
-        <CardSaudacao text={saudacao} logo={logo}/>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        {
+          produtos.map((produto) => (
+            <CardProduto key={produto.id} produto={produto}/>
+          ))
+        }
       </header>
     </div>
   );
